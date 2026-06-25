@@ -1,0 +1,9 @@
+{
+  "base_url": "https://the-internet.herokuapp.com",
+  "credentials": {
+    "valid_user": {
+      "username": "tomsmith",
+      "password": "SuperSecretPassword!"
+    }
+  }
+}
