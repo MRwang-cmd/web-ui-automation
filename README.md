@@ -1,6 +1,6 @@
 # Web UI 自动化测试项目
 
-基于 Python + Pytest + Playwright + Allure 搭建的 Web UI 自动化测试项目，对 Web 登录模块进行 UI 交互自动化测试。
+基于 Python + Pytest + Playwright + Allure 搭建的 Web UI 自动化测试项目，对 Web 页面交互（登录、下拉框、复选框等）进行 UI 自动化测试，共 **7 条**用例。
 
 ## 技术栈
 
@@ -16,11 +16,15 @@
 
 ```
 web_ui_automation/
-├── test_login.py         # 登录功能测试用例
-├── conftest.py           # fixture（浏览器、配置、失败截图）
+├── test_login.py          # 登录功能测试用例（3条）
+├── test_dropdown.py       # 下拉框操作测试用例（2条）
+├── test_checkbox.py       # 复选框操作测试用例（2条）
+├── conftest.py            # fixture（浏览器、配置、失败截图）
 ├── pages/
 │   ├── __init__.py
-│   └── login_page.py     # 登录页 Page Object
+│   ├── login_page.py      # 登录页 Page Object
+│   ├── dropdown_page.py   # 下拉框页 Page Object
+│   └── checkbox_page.py   # 复选框页 Page Object
 ├── config.json           # URL、账号等公共配置
 ├── allure-results/       # Allure 原始报告数据
 ├── screenshots/          # 失败自动截图
@@ -31,10 +35,17 @@ web_ui_automation/
 ## 测试范围
 
 ### 登录功能（feature）
-
 - 正确账号密码登录成功
 - 错误密码登录失败
 - 空白用户名登录失败
+
+### 下拉框操作（feature）
+- 选择指定选项（Option 2），验证选中结果
+- 页面打开后验证默认选项不为空
+
+### 复选框操作（feature）
+- 勾选未选中的复选框，验证状态变更
+- 取消已选中的复选框，验证状态变更
 
 ## 快速开始
 
@@ -50,10 +61,10 @@ pip install -r requirements.txt
 playwright install chromium
 
 # 4. 运行测试
-python -m pytest test_login.py -v
+pytest -v
 
 # 5. 生成 Allure 报告
-python -m pytest test_login.py -v --alluredir=./allure-results --clean-alluredir
+pytest -v --alluredir=./allure-results --clean-alluredir
 allure serve ./allure-results
 ```
 
